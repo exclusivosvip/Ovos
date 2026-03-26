@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícias de Páscoa - Ovos na Colher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIÁVEIS E TEMA ===== */
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #ffda75;
+            --accent: #6b3e2e;
+            --bg: #fff0f5;
+            --white: #ffffff;
+            --text: #333333;
+            --success: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka One', cursive; color: var(--accent); }
+
+        /* ===== ANIMAÇÕES E PARTÍCULAS ===== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+        }
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== CABEÇALHO ===== */
+        header {
+            background: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 24px; color: var(--primary); font-family: 'Fredoka One'; display: flex; align-items: center; gap: 10px;}
+        .frete-gratis {
+            background: var(--success); color: white; padding: 5px 15px; border-radius: 20px;
+            font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 5px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* ===== HERO / DESTAQUE ===== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: url('https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/id2ddea37271e57d4/version/1774535534/image.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+        }
+        .hero-text {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 3px dashed var(--primary);
+            box-shadow: 0 0 20px rgba(255, 126, 179, 0.8);
+            animation: glow 1.5s alternate infinite;
+        }
+        @keyframes glow { from { box-shadow: 0 0 10px var(--primary); } to { box-shadow: 0 0 30px var(--primary), 0 0 20px var(--secondary); } }
+        .hero-text h1 { font-size: 36px; margin-bottom: 5px; color: var(--accent); }
+        .hero-text .price { font-size: 40px; color: var(--success); font-weight: bold; }
+
+        /* ===== PRODUTOS ===== */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 32px; margin-bottom: 30px; position: relative; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.3s;
+            position: relative; display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .badge {
+            position: absolute; top: 10px; left: 10px;
+            background: var(--primary); color: white; padding: 5px 10px;
+            border-radius: 10px; font-weight: bold; font-size: 12px;
+        }
+        .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 20px; margin-bottom: 10px; }
+        .desc { font-size: 13px; color: #666; margin-bottom: 15px; flex-grow: 1; }
+        .rating { color: #ffc107; font-size: 14px; margin-bottom: 15px; }
+        .rating span { color: #888; font-size: 12px; margin-left: 5px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 15px; }
+        .price-tag { font-size: 24px; font-weight: bold; color: var(--success); }
+        .btn-comprar {
+            background: var(--primary); color: white; border: none; padding: 10px 20px;
+            border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s;
+            font-family: 'Poppins'; display: flex; align-items: center; gap: 5px;
+        }
+        .btn-comprar:hover { background: #ff5c9d; }
+
+        /* ===== MODAIS (iFood Style) ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: flex-end;
+            z-index: 1000; backdrop-filter: blur(5px);
+        }
+        .modal {
+            background: var(--white); width: 100%; max-width: 500px; height: 85vh;
+            border-radius: 30px 30px 0 0; padding: 30px; overflow-y: auto;
+            animation: slideUp 0.4s ease-out; display: flex; flex-direction: column;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #999; }
+        
+        /* Formulário de Endereço */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; color: var(--accent); }
+        .form-group input {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px;
+            font-family: 'Poppins'; font-size: 14px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+        .row { display: flex; gap: 15px; }
+        .row .form-group { flex: 1; }
+
+        .btn-block {
+            width: 100%; background: var(--success); color: white; border: none;
+            padding: 15px; border-radius: 15px; font-size: 18px; font-weight: bold;
+            cursor: pointer; margin-top: 20px; font-family: 'Poppins';
+        }
+
+        /* Tela de Pagamento PIX */
+        .pix-container { text-align: center; }
+        .pix-code { background: #f4f4f4; padding: 15px; border-radius: 10px; font-family: monospace; word-break: break-all; font-size: 12px; margin: 20px 0; border: 1px dashed #ccc; }
+        .btn-copy { background: #00b4d8; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-bottom: 20px; }
+        .btn-nubank { background: #8a05be; color: white; display: inline-block; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; width: 100%; margin-bottom: 20px; }
+        .trust-seals { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .trust-seals span { font-size: 12px; color: #555; display: flex; align-items: center; gap: 5px; background: #eee; padding: 5px 10px; border-radius: 5px; }
+
+        /* Rodapé / Patrocínios */
+        footer { background: var(--white); padding: 40px 20px; text-align: center; margin-top: 50px; border-top: 5px solid var(--primary); }
+        .sponsors { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px; opacity: 0.7; flex-wrap: wrap; }
+        .sponsors img, .sponsors h3 { height: 40px; color: #888; }
+        
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-egg"></i> Doce Páscoa</div>
+        <div class="frete-gratis"><i class="fa-solid fa-motorcycle"></i> Entrega Grátis</div>
+    </header>
+
+    <section class="hero" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
+        <div class="hero-text">
+            <h2>OVO NA COLHER !! OVO DE PÁSCOA !!</h2>
+            <h1>Promoção Especial</h1>
+            <div class="price">R$ 30,00</div>
+            <p>Clique para ver os sabores ⬇️</p>
+        </div>
+    </section>
+
+    <div class="container" id="produtos">
+        <h2 class="section-title">Nossos Sabores (500g) <i class="fa-solid fa-star" style="color:#ffc107"></i></h2>
+        <div class="grid" id="product-grid">
+            </div>
+    </div>
+
+    <footer>
+        <h3>Compra 100% Segura <i class="fa-solid fa-lock" style="color:var(--success)"></i></h3>
+        <p>Apoio e Parcerias:</p>
+        <div class="sponsors">
+            <h3><i class="fa-solid fa-utensils"></i> Estilo iFood</h3>
+            <h3><i class="fa-solid fa-chocolate"></i> Qualidade Cacau Show</h3>
+            <h3><i class="fa-brands fa-cc-mastercard"></i> Pix Seguro</h3>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="address-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Onde vamos entregar? 🛵</h2>
+                <button class="close-btn" onclick="closeModal('address-modal')"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="address-form">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="nome" required placeholder="Ex: João da Silva">
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label>CEP</label>
+                            <input type="text" id="cep" required placeholder="00000-000" onblur="buscarCEP(this.value)" maxlength="9">
+                        </div>
+                        <div class="form-group">
+                            <label>Número</label>
+                            <input type="text" id="numero" required placeholder="Ex: 123">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Rua</label>
+                        <input type="text" id="rua" required placeholder="Nome da rua">
+                    </div>
+                    <div class="form-group">
+                        <label>Bairro</label>
+                        <input type="text" id="bairro" required placeholder="Seu bairro">
+                    </div>
+                    <div class="form-group">
+                        <label>Complemento (Opcional)</label>
+                        <input type="text" id="complemento" placeholder="Apto, Bloco, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Ponto de Referência</label>
+                        <input type="text" id="referencia" required placeholder="Ex: Próximo à padaria">
+                    </div>
+                    <button type="submit" class="btn-block">Ir para Pagamento <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Finalizar Pedido 💳</h2>
+                <button class="close-btn" onclick="closeModal('payment-modal')"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body pix-container">
+                <i class="fa-brands fa-pix" style="font-size: 50px; color: #32bcad; margin-bottom: 15px;"></i>
+                <h3>Valor Total: R$ 30,00</h3>
+                <p style="color: #666; font-size: 14px; margin-top: 10px;">Sem taxa de entrega! 🎉</p>
+                
+                <div class="pix-code" id="pix-texto">
+                    00020126580014BR.GOV.BCB.PIX01361c729f04-a046-4310-bdf5-1ead5d34bfc5520400005303986540530.005802BR5925Wendel dos Santos Oliveir6009SAO PAULO62140510WjAB3iyzbE63046697
+                </div>
+                
+                <button class="btn-copy" onclick="copiarPix()"><i class="fa-regular fa-copy"></i> Copiar Código PIX</button>
+                
+                <p style="margin: 15px 0; font-weight: bold;">OU</p>
+                
+                <a href="https://nubank.com.br/cobrar/1ku07b/69c54443-1c90-485b-b56f-3017b2d180c0" target="_blank" class="btn-nubank">
+                    Pagar com Link Nubank
+                </a>
+
+                <div class="trust-seals">
+                    <span><i class="fa-solid fa-shield-halved" style="color:var(--success)"></i> Pagamento Seguro</span>
+                    <span><i class="fa-solid fa-check-circle" style="color:var(--success)"></i> Entrega Garantida</span>
+                    <span><i class="fa-solid fa-star" style="color:#ffc107"></i> 5.0 Avaliações</span>
+                </div>
+                
+                <button class="btn-block" style="margin-top: 30px;" onclick="finalizarCompra()">Já realizei o pagamento</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- PRODUTOS ---
+        const produtos = [
+            { nome: "Ninho c/ Nutella e Morango", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i47fa70ad0e24c9d2/version/1774535534/image.jpg", desc: "A combinação perfeita dos deuses! Mais vendido." },
+            { nome: "Ninho com Nutella", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i8863ab8ff06ae9c7/version/1774535534/image.jpg", desc: "Cremosidade absurda com a verdadeira Nutella." },
+            { nome: "Leite Ninho", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/ifdf770cb7ccf534e/version/1774535534/image.jpg", desc: "O clássico que derrete na boca. Muito recheio!" },
+            { nome: "Prestígio", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i5fd65339e38f9d1f/version/1774535534/image.jpg", desc: "Coco fresco com chocolate ao leite cremoso." },
+            { nome: "Coco", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i59aa61cb93bf84f6/version/1774535534/image.jpg", desc: "Beijinho trufado maravilhoso e suave." },
+            { nome: "Rafaello", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i1f4ba019a1bebb65/version/1774535534/image.jpg", desc: "Creme de amêndoas com coco e chocolate branco." },
+            { nome: "Brigadeiro", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i7501bbf044ed3729/version/1774535534/image.jpg", desc: "O tradicional brigadeiro gourmet que todo mundo ama." },
+            { nome: "Oreo", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i3e2794b38a5c7bb0/version/1774535534/image.jpg", desc: "Crocância e cremosidade do biscoito mais famoso." },
+            { nome: "Mousse de Limão", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/ieb03bf5297a28163/version/1774535534/image.jpg", desc: "Toque cítrico e refrescante. Equilíbrio perfeito!" },
+            { nome: "Maracujá c/ Chocolate", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i9f72d539e8721f9d/version/1774535534/image.jpg", desc: "Azedinho do maracujá com doce do chocolate." },
+            { nome: "Disquete c/ Nutella", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i7e581ad931292e3d/version/1774535534/image.jpg", desc: "Colorido, divertido e cheio de Nutella." },
+            { nome: "Paçoca", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i3eb9289afff3ae98/version/1774535534/image.jpg", desc: "Creme de amendoim irresistível estilo festa junina." },
+            { nome: "Uva com Nutella", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/if52641d150283eae/version/1774535534/image.jpg", desc: "Uvas frescas estourando na boca com muito chocolate." },
+            { nome: "Ferrero Rocher", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/ica76611b1f0be1bf/version/1774535534/image.jpg", desc: "Creme de avelã com pedaços crocantes. Premium!" },
+            { nome: "Brigadeiro c/ Morango", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i06953a7a74b506b5/version/1774535534/image.jpg", desc: "Morangos frescos imersos em brigadeiro gourmet." },
+            { nome: "Napolitano", img: "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/s2c06c3b513d3c5d7/image/i424eda28cdcf2959/version/1774535534/image.jpg", desc: "Os três sabores clássicos em uma colherada só!" }
+        ];
+
+        const grid = document.getElementById('product-grid');
+
+        produtos.forEach((prod, index) => {
+            let randReviews = Math.floor(Math.random() * 200) + 50;
+            let isDestaque = index === 0 || index === 13 ? '<div class="badge">Mais Vendido 🔥</div>' : '';
+            
+            grid.innerHTML += `
+                <div class="card">
+                    ${isDestaque}
+                    <img src="${prod.img}" alt="${prod.nome}" onerror="this.src='https://via.placeholder.com/400x200.png?text=Ovo+de+Pascoa'">
+                    <div class="card-body">
+                        <h3 class="card-title">${prod.nome}</h3>
+                        <p class="desc">${prod.desc}</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            <span>(${randReviews} avaliações)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">R$ 30,00</span>
+                            <button class="btn-comprar" onclick="abrirEndereco()"><i class="fa-solid fa-cart-plus"></i> Pedir</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- SISTEMA DE PARTÍCULAS ---
+        const emojis = ['🐰', '🍫', '✨', '🥕'];
+        const particlesContainer = document.getElementById('particles');
+        for(let i = 0; i < 15; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        // --- LÓGICA DE MODAIS E FLUXO ---
+        function abrirEndereco() {
+            document.getElementById('address-modal').style.display = 'flex';
+            carregarDadosSalvos();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // --- BUSCA CEP VIA API ---
+        function buscarCEP(cep) {
+            let c = cep.replace(/\D/g, '');
+            if(c.length === 8) {
+                fetch(`https://viacep.com.br/ws/${c}/json/`)
+                .then(res => res.json())
+                .then(data => {
+                    if(!data.erro) {
+                        document.getElementById('rua').value = data.logradouro;
+                        document.getElementById('bairro').value = data.bairro;
+                        document.getElementById('numero').focus();
+                    } else {
+                        alert("CEP não encontrado.");
+                    }
+                });
+            }
+        }
+
+        // --- SALVAR ENDEREÇO E IR PARA PAGAMENTO ---
+        document.getElementById('address-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Salvar no LocalStorage (Memória do Navegador)
+            const userData = {
+                nome: document.getElementById('nome').value,
+                cep: document.getElementById('cep').value,
+                numero: document.getElementById('numero').value,
+                rua: document.getElementById('rua').value,
+                bairro: document.getElementById('bairro').value,
+                complemento: document.getElementById('complemento').value,
+                referencia: document.getElementById('referencia').value
+            };
+            localStorage.setItem('userData_pascoa', JSON.stringify(userData));
+
+            closeModal('address-modal');
+            document.getElementById('payment-modal').style.display = 'flex';
+        });
+
+        function carregarDadosSalvos() {
+            const saved = localStorage.getItem('userData_pascoa');
+            if(saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('nome').value = data.nome || '';
+                document.getElementById('cep').value = data.cep || '';
+                document.getElementById('numero').value = data.numero || '';
+                document.getElementById('rua').value = data.rua || '';
+                document.getElementById('bairro').value = data.bairro || '';
+                document.getElementById('complemento').value = data.complemento || '';
+                document.getElementById('referencia').value = data.referencia || '';
+            }
+        }
+
+        // --- COPIAR PIX ---
+        function copiarPix() {
+            const texto = document.getElementById('pix-texto').innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert("Código PIX copiado com sucesso! Abra o app do seu banco para pagar.");
+            }).catch(err => {
+                alert("Erro ao copiar. Selecione o texto manualmente.");
+            });
+        }
+
+        function finalizarCompra() {
+            alert("Recebemos a confirmação da sua tela! Seu pedido será preparado com muito carinho assim que o pagamento for compensado. Feliz Páscoa!");
+            closeModal('payment-modal');
+        }
+    </script>
+</body>
+</html>
